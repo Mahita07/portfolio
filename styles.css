@@ -134,7 +134,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .letter .lead { font: 1.3rem var(--typed); max-width: 24rem; }
 .letter .hand { font-size: 2rem; margin-top: 1rem; }
 
-.page-title { margin-top: 3rem; }
 main { padding-bottom: 3rem; }
 
 /* Motion. Things are only hidden when the script runs and motion is welcome. */

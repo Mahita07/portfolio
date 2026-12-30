@@ -1,7 +1,6 @@
-// Builds each page from content.js. Text only ever goes in through textContent.
+// Builds the page from content.js. Text only ever goes in through textContent.
 (function () {
   const content = window.CONTENT;
-  const page = document.body.dataset.page;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || location.search.includes("still");
   // Things are only hidden-until-seen when this class is present.
   if (!still) document.documentElement.classList.add("anim");
@@ -53,11 +52,10 @@
   }
 
   function masthead() {
-    const home = page === "home" ? "" : "index.html";
     const sections = [["built", "Built"], ["writing", "Writing"], ["talks", "Talks & workshops"], ["about", "About"]];
     const { email, github, linkedin } = content.links;
     const items = [
-      ...sections.map(([id, label]) => el("a", { href: `${home}#${id}` }, label)),
+      ...sections.map(([id, label]) => el("a", { href: `#${id}` }, label)),
       link("GitHub", github),
       link("LinkedIn", linkedin),
       link("Email", `mailto:${email}`),
@@ -204,17 +202,8 @@
     targets.forEach((n) => see(n, n.classList.contains("write") ? n.parentElement : n, { rootMargin: "0px 0px -8% 0px" }));
   }
 
-  const PAGES = { home: () => [hero(), built(), writing(), talks(), aboutAndCommunity(), contact()] };
-  // Pages still to be written.
-  const PENDING = { built: "Things I've built", writing: "Things I've written down", talks: "Talks & workshops", about: "About" };
-  const pending = () => [
-    el("h1.page-title", PENDING[page]),
-    el("p", "This page is next in the queue."),
-    link("← Back home", "index.html"),
-  ];
-
   masthead();
-  document.getElementById("main").append(...(PAGES[page] || pending)().filter(Boolean));
+  document.getElementById("main").append(hero(), built(), writing(), talks(), aboutAndCommunity(), contact());
 
   const headline = document.getElementById("headline");
   if (headline) playIntro(headline, [[content.hero.heading]], { reducedMotion: still });
