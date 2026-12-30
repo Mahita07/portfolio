@@ -16,12 +16,7 @@ All personal text and links are in `content.js`. Anything in `[square brackets]`
 
 ### Photos
 
-Put image files in `images/`, then set the path:
-
-- Event photo: `photo: "images/memory-workshop.jpg"` on the workshop in `sessions`.
-- Your own photo: `aboutPhoto: "images/mahita.jpg"`.
-
-Until then a labelled space is shown.
+Drop `.jpg` files into `images/photos/me/` and `images/photos/events/`. The `README.txt` in each folder lists the file names. A labelled space is shown until a file is there.
 
 ## Test
 

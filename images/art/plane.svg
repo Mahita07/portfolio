@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 160" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- flight path, with one loop -->
+  <path d="M8 138 C40 152 82 148 104 122 C126 96 108 66 88 76 C68 86 78 122 112 114 C140 107 152 88 164 74" stroke="#9c3b2e" stroke-width="2.5" stroke-dasharray="7 9"/>
+  <!-- paper plane -->
+  <path d="M250 14 L146 50 L181 70 Z" fill="#fbf6ea" stroke="#2b2621" stroke-width="3"/>
+  <path d="M250 14 L181 70 L217 100 Z" fill="#dcc9a2" stroke="#2b2621" stroke-width="3"/>
+  <path d="M181 70 L181 99 L196 82" fill="#3d5a73" stroke="#2b2621" stroke-width="3"/>
+</svg>

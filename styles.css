@@ -34,11 +34,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .menu ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .1rem 1.5rem; margin: 0; padding: .55rem 0; }
 .menu a { font: .95rem var(--typed); color: var(--ink); text-decoration: none; }
 .menu a:hover { color: var(--red); text-decoration: underline wavy; }
-.menu .brand { text-transform: uppercase; letter-spacing: .08em; margin-right: .5rem; }
 
 /* Hero */
-.hero { max-width: 44rem; padding: 6rem 0 4rem; }
-.hero-label { display: inline-block; font: .85rem var(--typed); text-transform: uppercase; letter-spacing: .12em; border: 1px solid var(--muted); color: var(--muted); padding: .2rem .6rem; transform: rotate(-3deg); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 3rem; align-items: center; padding: 4rem 0 0; }
+.hero > :first-child { max-width: 44rem; }
+.portrait { rotate: 2.5deg; margin-right: 1rem; }
+.portrait .photo .blank, .portrait .photo img { aspect-ratio: 4 / 5; }
 .hero h1 { font-size: clamp(2.3rem, 5.5vw, 4rem); line-height: 1.15; }
 .line { display: block; }
 .cursor { display: inline-block; width: .45em; height: .9em; margin-left: 4px; vertical-align: -.1em; background: var(--ink); animation: blink 1s steps(1) infinite; }
@@ -49,10 +50,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 
 /* Chapters and small details */
 .chapter { padding-top: 4rem; scroll-margin-top: 3rem; }
-.chapter-number { margin: 0; color: var(--muted); font: .9rem var(--typed); }
 .chapter h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: 1.5rem; }
 .hand { font: 1.55rem/1.2 var(--hand); color: var(--red); transform: rotate(-3deg); margin: 0; }
-.stamp { display: inline-block; font: .8rem var(--typed); text-transform: uppercase; letter-spacing: .08em; color: var(--red); border: 2px solid var(--red); border-radius: 4px; padding: .15rem .5rem; transform: rotate(-3deg); }
 .postmark { flex: none; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 5.8rem; height: 5.8rem; padding: .4rem; border-radius: 50%; border: 2px solid var(--muted); outline: 1px solid var(--muted); outline-offset: -6px; color: var(--muted); background: var(--card); font: .68rem/1.3 var(--typed); text-align: center; transform: rotate(-6deg); }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font: .95rem var(--typed); margin: 0; }
 .labels { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
@@ -86,31 +85,28 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 
 /* Writing: four different sheets of paper */
 .sheets { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem; align-items: start; }
-.sheet { position: relative; padding: 1.5rem; transform: rotate(var(--r, 0deg)); transition: rotate .25s, translate .25s; }
+.sheet { position: relative; display: flex; flex-direction: column; gap: 1rem; padding: 1.75rem 1.5rem 1.25rem; transform: rotate(var(--r, 0deg)); transition: rotate .25s, translate .25s; }
 .sheet:hover, .sheet:focus-within { rotate: calc(var(--r, 0deg) * -1); translate: 0 -8px; }
 .sheet h3 { font-size: 1.4rem; }
 .sheet h3 a { color: var(--ink); text-decoration: none; }
 /* The whole sheet is the link. */
 .sheet h3 a::after { content: ""; position: absolute; inset: 0; }
 .sheet:hover h3 a { color: var(--red); }
-.s0 { grid-column: span 7; border-top: 8px solid var(--red); display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+.s0 { grid-column: span 7; border-top: 8px solid var(--red); }
 .s0 h3 { font-size: 1.9rem; }
 .sheet.s1 { grid-column: span 5; background: var(--ink); }
-.s1 img { float: right; width: 8rem; background: var(--card); padding: .5rem; margin: 0 0 .5rem .75rem; }
 .sheet.s1 h3 a { color: var(--card); }
 .s1 .labels li { color: var(--card); border-color: var(--card); }
 .sheet.s2 { grid-column: span 5; background: repeating-linear-gradient(var(--card) 0 1.9rem, rgba(61, 90, 115, .18) 1.9rem 2rem); }
-.s2 img { width: 10rem; margin-top: 1rem; }
-.s3 { grid-column: span 7; display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 1.5rem; align-items: center; }
-.s3 img { width: 11rem; }
+.s3 { grid-column: span 7; }
 
 /* Notice board */
 .notice-board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2.25rem 1.75rem; align-items: start; padding: 2.75rem 2rem; background: var(--kraft) var(--grain); border: 12px solid #7a5c3e; border-radius: 4px; box-shadow: inset 0 0 24px rgba(43, 38, 33, .3), var(--shadow); }
 .notice { position: relative; padding: 1.25rem 1rem 1rem; background: var(--card); box-shadow: 0 6px 10px rgba(43, 38, 33, .28); rotate: var(--r, 0deg); transform-origin: 50% 0; }
-.notice.lead { grid-column: span 7; }
+.notice.lead { grid-column: span 7; align-self: stretch; display: flex; flex-direction: column; }
 .notice.side { grid-column: span 5; align-self: stretch; display: flex; flex-direction: column; }
-.side .photo { flex: 1; display: flex; flex-direction: column; margin-bottom: 0; }
-.side .photo .blank, .side .photo img { flex: 1; min-height: 0; aspect-ratio: auto; }
+.lead .photo, .side .photo { flex: 1; display: flex; flex-direction: column; margin-bottom: 0; }
+.lead .photo .blank, .lead .photo img, .side .photo .blank, .side .photo img { flex: 1; min-height: 10rem; aspect-ratio: auto; }
 .notice.half { grid-column: span 6; }
 .notice.card { grid-column: span 3; align-self: stretch; }
 .notice h3 { font-size: 1.1rem; margin-top: .6rem; }
@@ -122,29 +118,24 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .tack { position: absolute; z-index: 3; top: -9px; left: calc(50% - 9px); width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #d4796c, var(--red) 60%); box-shadow: 2px 4px 4px rgba(43, 38, 33, .4); }
 .notice:nth-child(even) .tack { background: radial-gradient(circle at 35% 30%, #8aa8c0, var(--blue) 60%); }
 .marks { position: absolute; z-index: 2; right: -.75rem; top: -1.25rem; display: flex; gap: .25rem; }
-.slides { display: grid; margin: .75rem 18px 1.25rem 0; }
-.slides button { grid-area: 1 / 1; border: 0; padding: .4rem; background: var(--paper); box-shadow: var(--shadow); cursor: pointer; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
-.slides img { width: 100%; }
 
 /* About and community, side by side and equally filled */
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
 .duo .chapter { display: flex; flex-direction: column; }
 .about-card, .ticket { flex: 1; display: grid; align-items: center; gap: 1.5rem; padding: 1.75rem 1.5rem 1rem; }
-.about-card { grid-template-columns: 11rem minmax(0, 1fr); }
-.about-card .pin { rotate: -3deg; margin-bottom: 1rem; }
+.about-card { font-size: 1.2rem; }
 .ticket { grid-template-columns: 10rem minmax(0, 1fr); background: var(--card); box-shadow: var(--shadow); border: 2px dashed var(--red); }
 .ticket .links { margin-bottom: .75rem; }
 .badge { display: flex; align-items: center; justify-content: center; width: 10rem; height: 10rem; border-radius: 50%; border: 4px solid var(--red); outline: 2px dashed var(--red); outline-offset: -12px; font: .8rem var(--typed); text-transform: uppercase; text-align: center; text-decoration: none; padding: 1.4rem; rotate: -9deg; }
 
 /* Airmail envelope */
 .envelope { padding: 12px; max-width: 44rem; box-shadow: var(--shadow); background: repeating-linear-gradient(-45deg, var(--red) 0 12px, var(--card) 12px 24px, var(--blue) 24px 36px, var(--card) 36px 48px); }
-.letter { position: relative; background: var(--card); padding: 2.25rem 2rem 1.25rem; }
+.letter { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; align-items: center; gap: 1.5rem; background: var(--card); padding: 2.25rem 2rem 1.25rem; }
 .letter .lead { font: 1.3rem var(--typed); max-width: 24rem; }
 .letter .hand { font-size: 2rem; margin-top: 1rem; }
-.postage { float: right; width: 7rem; margin: -.75rem -.5rem 1rem 1rem; padding: .5rem; border: 3px dotted var(--muted); transform: rotate(4deg); }
 
 .page-title { margin-top: 3rem; }
-.footer { font: .9rem var(--typed); color: var(--muted); text-align: center; padding-top: 3rem; padding-bottom: 2rem; }
+main { padding-bottom: 3rem; }
 
 /* Motion. Things are only hidden when the script runs and motion is welcome. */
 .anim .rv { opacity: 0; translate: 0 2rem; transition: opacity .7s ease var(--d, 0s), translate .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0s); }
@@ -187,24 +178,23 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
   .sheets > * { grid-column: 1 / -1 !important; }
   .notice.lead, .notice.side, .notice.half { grid-column: 1 / -1; }
   .notice.card { grid-column: span 1; }
-  .side .photo .blank, .side .photo img { flex: none; aspect-ratio: 4 / 3; }
+  .lead .photo .blank, .lead .photo img, .side .photo .blank, .side .photo img { flex: none; aspect-ratio: 4 / 3; }
 }
 @media (max-width: 700px) {
-  .hero { padding-top: 3.5rem; }
+  .hero { padding-top: 2.5rem; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .portrait { width: 20rem; max-width: 100%; justify-self: center; margin: 0; }
   .masthead { position: static; }
   .diagram { grid-template-columns: minmax(0, 1fr); }
   .wire { rotate: 90deg; width: 3rem; justify-self: center; margin: .25rem 0; }
   .board { padding: 2rem 1.1rem 1.25rem; }
   .menu ul { gap: .1rem .9rem; }
-  .menu .brand { width: 100%; text-align: center; margin: 0; }
 }
 @media (max-width: 560px) {
-  .s0, .about-card, .ticket { grid-template-columns: minmax(0, 1fr); justify-items: start; }
-  .about-card .pin { width: 12rem; max-width: 100%; }
-  .s3 { flex-direction: column-reverse; align-items: flex-start; }
+  .about-card, .ticket { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .letter { grid-template-columns: minmax(0, 1fr); }
+  .plane { width: 12rem; justify-self: center; }
   .notice-board { grid-template-columns: minmax(0, 1fr); padding: 2rem 1rem; border-width: 8px; }
   .notice.card { grid-column: 1 / -1; }
-  .postage { float: none; margin: 0 0 1rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -212,5 +202,5 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 }
 @media (prefers-reduced-motion: reduce) {
   .cursor { animation: none; }
-  .sheet, .slides button { transition: none; }
+  .sheet { transition: none; }
 }

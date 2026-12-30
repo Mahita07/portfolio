@@ -11,15 +11,12 @@ const GITHUB = "https://github.com/Mahita07";
 const MEDIUM = "https://medium.com/@dhavalasaisrimahita/";
 
 const CONTENT = {
-  brand: "Field Notes · Mahita D",
-  // Path to your photo, for example "images/mahita.jpg". Leave "" for a placeholder.
-  aboutPhoto: "",
+  // The photo beside the headline, portrait shape works best. For example "images/portrait.jpg".
+  heroPhoto: "images/photos/me/portrait.jpg",
 
   hero: {
-    heading: "Currently making sense of things.",
+    heading: "A record of thoughts becoming things.",
     intro: "Mostly software, AI agents and the occasional confusing error message. Sometimes I write about it. Sometimes I make a workshop out of it.",
-    label: "Entry no. 1",
-    note: "error messages pending",
   },
 
   links: {
@@ -31,7 +28,6 @@ const CONTENT = {
   project: {
     name: "Contextify",
     tagline: "Merge request context for AI coding assistants.",
-    note: "read only, on purpose",
     // Short button names for the diagram, in the same order as "does".
     tools: ["MR changes", "commit by commit", "discussions", "one commit", "signed-in user"],
     summary: "An MCP server that allows AI coding assistants to fetch merge request details and code changes from GitLab, to help gain context and review MRs.",
@@ -58,11 +54,8 @@ const CONTENT = {
     date: "2026-12-12",
     eventUrl: "https://luma.com/5o0q8dvk",
     deck: "deck/the-hard-part.html",
-    slides: [
-      { src: "images/slides/slide-1.png", alt: "Title slide: The hard part isn’t building an agent. It’s changing one." },
-      { src: "images/slides/slide-2.png", alt: "Slide: Its list became a tree, comparing the old flat categories with the new hierarchy" },
-      { src: "images/slides/slide-3.png", alt: "Slide: Three ways it breaks, comparing what users asked, what the agent returned and what was expected" },
-    ],
+    // Path to the event photo. Leave "" for a placeholder.
+    photo: "images/photos/events/hard-part.jpg",
   },
 
   posts: [
@@ -72,7 +65,7 @@ const CONTENT = {
       featured: true,
       title: "To Recall, or to Not Recall: Making Your Agent Remember What Matters",
       url: `${MEDIUM}to-recall-or-to-not-recall-making-your-agent-remember-what-matters-8d8bbe3ee4b5`,
-      topics: ["Agents", "Memory"],
+      topics: ["Agentic AI", "Long Term Memory", "LLM", "Artificial Intelligence", "Memory In Agents"],
       description: "Agent memory, and deciding what an agent should actually keep.",
     },
     {
@@ -80,7 +73,7 @@ const CONTENT = {
       art: "images/art/hacktoberfest.svg",
       title: "7 Learnings from Hacktoberfest I Wish I Knew Before Starting",
       url: `${MEDIUM}7-learnings-from-hacktoberfest-i-wish-i-knew-before-starting-c73d5aac9fdd`,
-      topics: ["Open source"],
+      topics: ["Hacktoberfest", "Hacktoberfest2025", "Open Source Contribution"],
       description: "Open-source participation and the practical lessons that came with it.",
     },
     {
@@ -88,7 +81,7 @@ const CONTENT = {
       art: "images/art/import.svg",
       title: "How a Wrong Import Caused Hours of Debugging: Why Runtime Validation Matters",
       url: `${MEDIUM}how-a-wrong-import-caused-hours-of-debugging-why-runtime-validation-matters-9158c650d7d4`,
-      topics: ["Debugging", "Runtime validation"],
+      topics: ["TypeScript", "Data Validation", "Zod", "API", "Error Handling"],
       description: "Debugging, runtime validation and software engineering.",
     },
     {
@@ -96,7 +89,7 @@ const CONTENT = {
       art: "images/art/crewai.svg",
       title: "What Really Works with CrewAI: 10 Insights That Took My Results to the Next Level",
       url: `${MEDIUM}what-really-works-with-crew-ai-10-insights-that-took-my-results-to-the-next-level-db177d7d7983`,
-      topics: ["CrewAI", "Multi-agent"],
+      topics: ["Crew AI", "AI", "LLM", "Agentic AI"],
       description: "Practical experience with CrewAI and multi-agent systems.",
     },
   ],
@@ -104,7 +97,7 @@ const CONTENT = {
   sessions: [
     {
       kind: "workshop",
-      photo: "",
+      photo: "images/photos/events/memory-workshop.jpg",
       title: "From amnesia to photographic memory: building memory into agentic systems",
       event: "The Fifth Elephant",
       city: "Bengaluru",
@@ -114,12 +107,11 @@ const CONTENT = {
       links: [
         { label: "Event", url: `${HASGEEK}from-amnesia-to-photographic-memory-workshop/` },
         { label: "Workshop repo", url: `${GITHUB}/memory-in-agentic-systems-workshop` },
-        { label: "Participant repo", url: `${GITHUB}/participants-memory-in-agentic-ai-workshop` },
       ],
     },
     {
       kind: "workshop",
-      photo: "",
+      photo: "images/photos/events/multi-agent-workshop.jpg",
       title: "Crafting multi-agent systems that think and act",
       event: "The Fifth Elephant",
       city: "Pune and Bengaluru",
@@ -130,16 +122,15 @@ const CONTENT = {
         { label: "Pune, 16 May", url: `${HASGEEK}crafting-multi-agent-systems-pune-edition/` },
         { label: "Bengaluru, 14 Mar", url: `${HASGEEK}crafting-multi-agent-systems-blr-edition/` },
         { label: "Workshop repo", url: `${GITHUB}/hasgeek-agentic-workshop-blr` },
-        { label: "Participant repo", url: `${GITHUB}/hasgeek-agentic-workshop-participants` },
       ],
     },
     {
       kind: "workshop",
-      photo: "",
+      photo: "images/photos/events/langgraph-workshop.jpg",
       title: "Building Multi Agentic AI Systems with LangGraph: Hands-on Workshop",
       event: "Sahaj DevDay",
       city: "Hyderabad",
-      date: "",
+      date: "2026-05-09",
       with: WITH_SWETHA,
       related: ["crewai"],
       links: [{ label: "Event", url: `${SAHAJ}building-multi-agentic-ai-systems-with-langgraph-hands-on-workshop/` }],
@@ -149,7 +140,7 @@ const CONTENT = {
       title: "Under the Hood of Agentic AI",
       event: "Sahaj DevDay",
       city: "Chennai",
-      date: "",
+      date: "2025-11-05",
       with: WITH_SWETHA,
       links: [{ label: "Event", url: `${SAHAJ}under-the-hood-of-agentic-ai/` }],
     },
@@ -158,7 +149,7 @@ const CONTENT = {
       title: "Agentic AI 101",
       event: "",
       city: "",
-      date: "",
+      date: "2025-12-12",
       with: WITH_SWETHA,
       links: [{ label: "Recording", url: "https://youtu.be/zWWWi5tfkn4" }],
     },
@@ -167,7 +158,7 @@ const CONTENT = {
       title: "Reimagining SDLC with Claude Code",
       event: "Lightning talk at intelligent Engineering, Sahaj DevDay",
       city: "Bengaluru",
-      date: "",
+      date: "2026-07-07",
       with: "Sara Paul",
       links: [{ label: "Event", url: `${SAHAJ}intelligent-engineering-reimagining-how-software-is-built-operated-and-evolved-with-ai/` }],
     },
@@ -176,7 +167,7 @@ const CONTENT = {
       title: "Journey of Elevating Search with AI",
       event: "AI Search and Kubernetes Operators Explained, Sahaj DevDay",
       city: "Chennai",
-      date: "",
+      date: "2025-04-02",
       with: "Venkata Subramani A T",
       links: [{ label: "Event", url: `${SAHAJ}ai-search-and-kubernetes-operators-explained/` }],
     },

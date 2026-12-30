@@ -35,12 +35,11 @@
     return node;
   }
 
-  const stamp = (text) => el("span.stamp.press", text);
   const hand = (text) => text && el("p.hand.write", text);
   const labels = (topics) => el("ul.labels", topics.map((topic) => el("li", topic)));
   const postmark = (city, date) => el("div.postmark.press", city && el("span", city), el("span", formatDate(date) || "[Date]"));
-  const chapter = (id, number, title, ...children) =>
-    el("section.chapter", { id }, el("p.chapter-number", `Chapter ${number}`), el("h2", title), children);
+  const chapter = (id, title, ...children) =>
+    el("section.chapter", { id }, el("h2", title), children);
 
   // A picture that develops into view, or a labelled space when there is none.
   function photo(src, alt, caption) {
@@ -58,7 +57,6 @@
     const sections = [["built", "Built"], ["writing", "Writing"], ["talks", "Talks & workshops"], ["about", "About"]];
     const { email, github, linkedin } = content.links;
     const items = [
-      link(content.brand, "index.html", "a.brand"),
       ...sections.map(([id, label]) => el("a", { href: `${home}#${id}` }, label)),
       link("GitHub", github),
       link("LinkedIn", linkedin),
@@ -70,10 +68,12 @@
   }
 
   function hero() {
-    const { heading, intro, label, note } = content.hero;
+    const { heading, intro } = content.hero;
     const underline = el("svg:svg.underline", { viewBox: "0 0 200 10", preserveAspectRatio: "none", "aria-hidden": "true" },
       el("svg:path", { d: "M2 6 C40 3 70 8 110 5 S170 3 198 6", pathLength: "1" }));
-    return el("div.hero", el("p.hero-label", label), el("h1", { id: "headline" }, heading), underline, el("p.hero-intro", intro), hand(note));
+    return el("div.hero",
+      el("div", el("h1", { id: "headline" }, heading), underline, el("p.hero-intro", intro)),
+      el("div.portrait.pin", photo(content.heroPhoto, "Photo of Mahita")));
   }
 
   // Contextify drawn from what the repository does: assistant, server and its tools, GitLab.
@@ -105,44 +105,21 @@
 
   function built() {
     const p = content.project;
-    return chapter("built", 1, "Things I've built",
+    return chapter("built", "Things I've built",
       el("article.board.paper.tape.rv",
-        el("div.spread", el("h3", p.name), stamp("Independent work")),
+        el("h3", p.name),
         el("p", p.tagline),
         diagram(),
-        el("div.spread", labels(p.tech), hand(p.note), el("p.links", link("Code on GitHub", p.repo)))));
+        el("div.spread", labels(p.tech), el("p.links", link("Code on GitHub", p.repo)))));
   }
 
   function writing() {
     const tilt = [-1.2, 2, 1.4, -1.6];
     const sheets = content.posts.map((post, i) => {
-      const art = el("img", { src: post.art, alt: "" });
-      const text = el("div", el("h3", link(post.title, post.url) || post.title), labels(post.topics));
-      // The third sheet puts its drawing underneath.
-      const body = i === 2 ? [text, art] : [art, text];
-      return at(el(`article.sheet.paper.rv.s${i % 4}.${i % 2 ? "pin" : "tape"}`, body), i * 0.12, tilt[i % 4]);
+      const title = el("h3", link(post.title, post.url) || post.title);
+      return at(el(`article.sheet.paper.rv.s${i % 4}.${i % 2 ? "pin" : "tape"}`, title, labels(post.topics)), i * 0.12, tilt[i % 4]);
     });
-    return chapter("writing", 2, "Things I've written down", el("div.sheets", sheets));
-  }
-
-  // Slides sit in a stack; clicking moves the top one to the back.
-  function slideStack(slides) {
-    const order = slides.map((_, i) => i);
-    const cards = slides.map((slide) =>
-      el("button", { type: "button", "aria-label": `Next slide. Showing: ${slide.alt}` }, el("img", { src: slide.src, alt: slide.alt })));
-    const lay = () => order.forEach((card, depth) => {
-      cards[card].style.transform = `translate(${depth * 9}px, ${depth * 8}px) rotate(${depth * 1.4 - 0.5}deg)`;
-      cards[card].style.zIndex = slides.length - depth;
-      cards[card].tabIndex = depth ? -1 : 0;
-    });
-    cards.forEach((card) => card.addEventListener("click", () => {
-      const hadFocus = document.activeElement === card;
-      order.push(order.shift());
-      lay();
-      if (hadFocus) cards[order[0]].focus();
-    }));
-    lay();
-    return el("div.slides", cards);
+    return chapter("writing", "Things I've written down", el("div.sheets", sheets));
   }
 
   // Everything on the notice board drops in and gets its own pin.
@@ -159,8 +136,8 @@
     const of = (kind) => newestFirst(content.sessions.filter((s) => s.kind === kind));
 
     const featured = notice("lead", 0,
-      el("div.spread", stamp("Solo talk"), postmark(f.city, f.date)),
-      slideStack(f.slides),
+      photo(f.photo, "Event photo"),
+      el("div.marks", postmark(f.city, f.date)),
       el("h3", f.title),
       el("p.links", link("Flip through the deck", f.deck), link("Event page", f.eventUrl)));
 
@@ -182,35 +159,34 @@
         el("h3", (s.links[0] && link(s.title, s.links[0].url)) || s.title),
         hand(withWhom(s))));
 
-    return chapter("talks", 3, "Talks & workshops", el("div.notice-board", featured, workshops, cards));
+    return chapter("talks", "Talks & workshops", el("div.notice-board", featured, workshops, cards));
   }
 
   function aboutAndCommunity() {
     const c = content.community;
     const post = content.posts.find((p) => p.id === c.related);
     return el("div.duo",
-      chapter("about", 4, "About",
+      chapter("about", "About",
         el("div.about-card.paper.rv",
-          el("div.pin", photo(content.aboutPhoto, "Photo of Mahita")),
           el("div", content.about.map((text) => el("p", text))))),
-      chapter("community", 5, "Community",
+      chapter("community", "Out in the open",
         at(el("div.ticket.rv",
           link(`${c.title} · ${c.badge}`, c.url, "a.badge.press"),
           el("div",
             el("p", c.detail),
-            el("p.links", link("See the badge", c.url), post && link("What I learned", post.url), link("My GitHub", content.links.github)))), 0.15)));
+            el("p.links", link("See the badge", c.url), post && link("What I learned", post.url)))), 0.15)));
   }
 
   function contact() {
     const { email, github, linkedin } = content.links;
-    return chapter("contact", 6, "Get in touch",
+    return chapter("contact", "Get in touch",
       el("div.envelope.rv",
         el("div.letter",
-          el("div.postage.press", el("img", { src: content.posts[3].art, alt: "" })),
-          el("p.lead", content.closing),
-          el("p", link(email, `mailto:${email}`)),
-          el("p.links", link("GitHub", github), link("LinkedIn", linkedin)),
-          el("p.hand.write", "Mahita"))));
+          el("div",
+            el("p.lead", content.closing),
+            el("p.links", link("Email", `mailto:${email}`), link("GitHub", github), link("LinkedIn", linkedin)),
+            el("p.hand.write", "Mahita")),
+          el("img.plane", { src: "images/art/plane.svg", alt: "" }))));
   }
 
   // Mark things as seen when they scroll into view; the stylesheet does the rest.
@@ -239,7 +215,6 @@
 
   masthead();
   document.getElementById("main").append(...(PAGES[page] || pending)().filter(Boolean));
-  document.getElementById("footer").append(el("p", content.brand));
 
   const headline = document.getElementById("headline");
   if (headline) playIntro(headline, [[content.hero.heading]], { reducedMotion: still });
